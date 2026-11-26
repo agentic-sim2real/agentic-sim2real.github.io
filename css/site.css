@@ -311,6 +311,8 @@ footer p + p{margin-top:8px}
 .hero.classic .authors{font-size:1.1rem;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 26px}
 .hero.classic .authors sup{font-size:.7em;color:var(--muted);margin-left:1px}
 .hero.classic .affs{color:var(--ink2);font-size:.95rem;margin-top:6px;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 22px}
+.hero.classic h1{max-width:none;white-space:nowrap;font-size:min(3.3rem,4.6vw)}   /* the title on one line (user, 26 Nov 2026): 20.1 em wide, so 4.6vw fits any viewport down to 640 px */
+@media (max-width:640px){.hero.classic h1{white-space:normal;font-size:clamp(1.9rem,8vw,2.4rem)}}
 .hero.classic .affs sup{font-size:.7em;color:var(--muted)}
 .hero.classic .logos{display:flex;justify-content:center;gap:28px;margin-top:22px;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .hero.classic .logos span{border:1px dashed var(--faint);border-radius:6px;padding:10px 18px}
