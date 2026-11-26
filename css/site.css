@@ -5,6 +5,7 @@
   --sim:#3E6FD9; --real:#D9752B; --good:#2F8A57; --bad:#C64545; --part:#B07F1A; --video-bg:#14161A;
   --c-deploy:#D9752B; --c-probe:#B07F1A; --c-reason:#6B6B6B; --c-calib:#8EA9E8; --c-train:#3E6FD9;
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --vid:Helvetica,Arial,"Liberation Sans","Nimbus Sans",sans-serif;   /* every label drawn over a video frame (user, 26 Nov 2026) */
   --wrap:1120px; --measure:68ch;
 }
 :root{color-scheme:light}
@@ -307,9 +308,9 @@ footer p + p{margin-top:8px}
 
 /* ---------- version 2 and 3 pieces: classic header, video grids, tabbed trial stage ---------- */
 .hero.classic .venue{font-family:var(--mono);font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-.hero.classic .authors{font-size:1.1rem}
+.hero.classic .authors{font-size:1.1rem;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 26px}
 .hero.classic .authors sup{font-size:.7em;color:var(--muted);margin-left:1px}
-.hero.classic .affs{color:var(--ink2);font-size:.95rem;margin-top:6px}
+.hero.classic .affs{color:var(--ink2);font-size:.95rem;margin-top:6px;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 22px}
 .hero.classic .affs sup{font-size:.7em;color:var(--muted)}
 .hero.classic .logos{display:flex;justify-content:center;gap:28px;margin-top:22px;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .hero.classic .logos span{border:1px dashed var(--faint);border-radius:6px;padding:10px 18px}
@@ -354,3 +355,6 @@ footer p + p{margin-top:8px}
 .versions .v a{font-size:1.25rem;font-weight:500;text-decoration:none}
 .versions .v a:hover{text-decoration:underline}
 .versions .v p{color:var(--ink2)}
+
+/* ---------- text drawn over the video frames (teaser labels, pair tags and captions, the replay stage's readouts): Helvetica / Arial (user, 26 Nov 2026) ---------- */
+.teaser .ov,.teaser .ov span,.teaser .ov b,.teaser .ov small,.pair .tag,.pair figcaption,.pair figcaption b,.pair figcaption .spd,.world .tag,.world .chip,.world .read,.world .read .lab,.world .read .big,.world .read .v,.world .veil,.world .veil .t,.world .veil .b,.world .verdict{font-family:var(--vid)}

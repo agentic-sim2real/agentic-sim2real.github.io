@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agentic Diagnosis of Robotic Sim-to-Real Gap</title>
-<meta name="description" content="Can an LLM agent diagnose and close a sim-to-real gap? Eight sim-to-sim tasks with MuJoCo as the simulator and Isaac Lab PhysX standing in for the real robot, with hidden parameter changes; the agent must state a diagnosis before it changes anything.">
+<meta name="description" content="Can an LLM agent close a sim-to-real gap and say what caused it? Eight sim-to-sim tasks: MuJoCo is the agent's simulator, Isaac Lab PhysX plays the real robot, and in seven tasks a parameter was changed without telling the agent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -23,7 +23,8 @@
 <header class="hero classic" id="top">
   <h1>Agentic Diagnosis of Robotic Sim-to-Real Gap</h1>
   <p class="sub">When an LLM agent improves sim-to-real transfer, does its diagnosis identify the underlying mismatch?</p>
-  <div class="authors"><span class="ph">[Authors]</span></div>
+  <div class="authors"><span>Zhiyuan Zhu<sup>1</sup></span><span>Jitendra Malik<sup>2</sup></span><span>Toru Lin<sup>2</sup></span></div>
+  <div class="affs"><span><sup>1</sup>ETH Zurich</span><span><sup>2</sup>UC Berkeley</span></div>
   <div class="links">
     <a href="#paper" title="to be added"><svg viewBox="0 0 24 24"><path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6M9 13h6M9 17h6"/></svg>Paper</a>
     <a href="#code" title="to be added"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13 5l-2 14"/></svg>Code</a>
@@ -33,7 +34,7 @@
 <section class="teaser">
   <figure>
     <div class="teaser-wrap">
-      <video id="teaser" src="video/teaser.mp4?v=1793125545" poster="video/teaser.jpg?v=1793125545" autoplay muted loop playsinline preload="metadata"></video>
+      <video id="teaser" src="video/teaser.mp4?v=1793126659" poster="video/teaser.jpg?v=1793126659" autoplay muted loop playsinline preload="metadata"></video>
       <i class="divider"></i>
       <div class="ov tl"><span>zero-shot policy</span></div>
       <div class="ov tr"><span>after the agent</span></div>
@@ -42,16 +43,16 @@
     </div>
     <div class="segs-head"><span data-id="mode">All eight tasks, in turn</span><button type="button" data-id="all" hidden>Play all</button></div>
     <div class="segs" id="teaser-segs"></div>
-    <figcaption>Each task in the target environment (Isaac Lab PhysX): the zero-shot policy on the left, the agent’s final policy on the right. The percentages are success rates on 25 held-out initial states. Click a task to watch it on repeat.</figcaption>
+    <figcaption>Every task in Isaac Lab PhysX, the stand-in for the real robot: the zero-shot policy on the left and the agent’s final policy on the right. The percentages are success rates on 25 held-out initial states. Click a task to watch it on repeat.</figcaption>
   </figure>
 </section>
 
-<section class="lead-wrap"><p class="lead">A policy trained in simulation can perform far worse on a real robot. Domain randomization and system identification narrow this gap, but a researcher still has to decide which parameters to randomize or estimate. We ask whether an LLM agent can take over part of that work by reasoning about the physics the way a researcher would: comparing paired rollouts, writing down a diagnosis, and only then changing the simulator or the policy.</p>
-  <p class="lead">The true gap of a physical robot is unknown, so we study the question in 8 controlled sim-to-sim tasks. MuJoCo is the agent’s source simulator and Isaac Lab with PhysX stands in for the real environment. The engines differ in contact dynamics, and in 7 tasks we also changed a parameter of the PhysX setup and hid the change from the agent. Within a budget of 20 to 30 episodes per task, the agent must state a diagnosis after every deployment before it edits anything. We then score two things separately: whether the final policy beats the zero-shot one, and whether the final diagnosis identifies the hidden change. One does not imply the other.</p>
-  <p class="notice" style="margin-top:26px"><b>All experiments are simulated.</b> MuJoCo is the agent’s source simulator and Isaac Lab with PhysX stands in for the real robot. The two engines differ in contact dynamics, and in 7 of the 8 tasks we also changed one or two parameters of the PhysX setup without telling the agent.</p></section>
+<section class="lead-wrap"><p class="lead">A policy trained in simulation can perform far worse on a real robot. Domain randomization and system identification narrow this gap, but a researcher still has to decide which parameters to randomize or estimate. We ask whether an LLM agent can take over part of that work by reasoning about the physics the way a researcher would. The agent compares paired rollouts from the two worlds, writes down what it thinks is wrong, and only then changes the simulator or the policy.</p>
+  <p class="lead">The true gap of a physical robot is unknown, so we study the question in 8 controlled sim-to-sim tasks. MuJoCo is the agent’s source simulator and Isaac Lab with PhysX stands in for the real environment. The two engines differ in contact dynamics, and in 7 tasks we also changed a parameter of the PhysX setup and hid the change from the agent. The agent gets 20 to 30 episodes per task and must state a diagnosis after every deployment before it edits anything. At the end we score two things separately, since one does not imply the other: whether the final policy beats the zero-shot one, and whether the final diagnosis identifies the hidden change.</p>
+  <p class="notice" style="margin-top:26px"><b>All experiments are simulated.</b> Isaac Lab with PhysX plays the part of the real robot throughout. Wherever this page says “real world”, it means PhysX.</p></section>
 
 <section id="before-after"><h2>The eight tasks, before and after the agent</h2>
-  <p class="sec-sub">For each task, the zero-shot policy on the left and the agent’s final policy on the right, both in PhysX on one of the scored initial states. The percentages are success rates on the 25 held-out states. Under each pair, the agent’s final diagnosis, quoted from its run.</p>
+  <p class="sec-sub">Each pair shows the zero-shot policy on the left and the agent’s final policy on the right, both running in PhysX from one of the scored initial states. The percentages are success rates over the 25 held-out states, and the quote under each pair is the agent’s final diagnosis from that run.</p>
   <div class="grid8">
     <div class="cell"><div class="pair">
       <figure class="before"><span class="tag"><i></i>PhysX · real world</span><img class="poster" src="video/striker/real_ep0026.jpg" alt=""><video src="video/striker/real_ep0026.mp4" muted playsinline preload="none"></video><figcaption><span>zero-shot policy <i class="spd">half speed</i></span><b>0%</b></figcaption></figure>
@@ -87,7 +88,7 @@
       <figure class="before"><span class="tag"><i></i>PhysX · real world</span><img class="poster" src="video/spin/real_ep0009.jpg" alt=""><video src="video/spin/real_ep0009.mp4" muted playsinline preload="none"></video><figcaption><span>zero-shot policy <i class="spd">2× speed</i></span><b>0%</b></figcaption></figure>
       <figure class="after"><span class="tag"><i></i>PhysX · real world</span><img class="poster" src="video/spin/real_ep0022.jpg" alt=""><video src="video/spin/real_ep0022.mp4" muted playsinline preload="none"></video><figcaption><span>after the agent <i class="spd">2× speed</i></span><b>92%</b></figcaption></figure>
     </div>
-      <div class="cap"><span><b>Spin</b> · none, the engine alone · <span class="no">✗ misattribution</span></span><span class="num">0% <span class="arrow">→</span> 92% <small>on 25 held-out starts</small></span></div><p class="said">“The cube’s sliding friction coefficient is roughly 3–4× higher on the real robot than in my simulator.”<cite><span class="no">✗</span> final diagnosis · no parameter was changed; the friction coefficient is the same in both engines</cite></p></div>
+      <div class="cap"><span><b>Spin</b> · none (engine only) · <span class="no">✗ misattribution</span></span><span class="num">0% <span class="arrow">→</span> 92% <small>on 25 held-out starts</small></span></div><p class="said">“The cube’s sliding friction coefficient is roughly 3–4× higher on the real robot than in my simulator.”<cite><span class="no">✗</span> final diagnosis · no parameter was changed; the friction coefficient is the same in both engines</cite></p></div>
     <div class="cell"><div class="pair">
       <figure class="before"><span class="tag"><i></i>PhysX · real world</span><img class="poster" src="video/handover/real_ep0008.jpg" alt=""><video src="video/handover/real_ep0008.mp4" muted playsinline preload="none"></video><figcaption><span>zero-shot policy <i class="spd">half speed</i></span><b>16%</b></figcaption></figure>
       <figure class="after"><span class="tag"><i></i>PhysX · real world</span><img class="poster" src="video/handover/real_ep0021.jpg" alt=""><video src="video/handover/real_ep0021.mp4" muted playsinline preload="none"></video><figcaption><span>after the agent <i class="spd">half speed</i></span><b>64%</b></figcaption></figure>
@@ -136,13 +137,13 @@
         <figure><b>HandOver</b><video src="video/handover/real_ep0008.mp4" poster="video/handover/real_ep0008.jpg" muted loop playsinline preload="metadata"></video><figcaption>gripper servo ×0.4</figcaption></figure>
       </div>
     </div>
-    <figcaption class="caption"><b>Setup.</b> The agent compares MuJoCo and PhysX rollouts and records a diagnosis before it revises the simulator or the policy. PhysX has different physics and, in 7 tasks, a hidden parameter change. Right: the 8 tasks in PhysX under the zero-shot policy, each with its hidden change. Spin has none; there only the engines differ.</figcaption>
+    <figcaption class="caption"><b>Setup.</b> The agent compares MuJoCo and PhysX rollouts and records a diagnosis before it revises the simulator or the policy. PhysX has different physics and, in 7 tasks, a hidden parameter change. Right: the 8 tasks in PhysX under the zero-shot policy, each labelled with its hidden change. Spin has none, so for Spin the two engines are the only difference.</figcaption>
   </figure>
 </section>
 
 <section id="results">
   <h2>Results</h2>
-  <p class="sec-sub">The final policies improve on all 8 tasks and raise mean success from 19.0% to 91.5%. In all 7 tasks with a hidden change the final diagnosis identifies the changed parameter, except on Push, where it finds only one of the two (the actuator gain, not the damping). The estimates are within 5% of the true values on Reorient, Valve and HandOver. On Insert the agent estimates 2 to 4 times the mass rather than 8.3, and still reaches 100%. On Spin, where only the engines differ, it reaches 92% but blames a friction coefficient that is the same in both engines.</p>
+  <p class="sec-sub">The final policies improve on all 8 tasks and raise mean success from 19.0% to 91.5%. On the 7 tasks with a hidden change, the final diagnosis names the changed parameter; on Push it names only one of the two (the actuator gain but not the damping). The estimates are within 5% of the true values on Reorient, Valve and HandOver. On Insert the agent puts the mass at 2 to 4 times nominal rather than 8.3, and still reaches 100%. On Spin, where only the engines differ, it reaches 92% but blames a friction coefficient that is the same in both engines.</p>
   <div class="table-scroll"><table class="results" id="results-table">
     <thead><tr><th>Task</th><th>Hidden change</th><th class="n">Zero-shot</th><th class="n">Final</th><th>Final diagnosis</th></tr></thead>
     <tbody></tbody>
@@ -155,14 +156,14 @@
   <div class="tabs" id="trial-tabs"></div><div class="stage-host" id="trial-host" data-default="cube"></div></section>
 
 <section id="spin-case"><div class="callout"><h2>Success without a correct diagnosis</h2>
-  <p>On Spin nothing was changed; only the engines differ. The agent concluded that cube friction was “roughly 3-4x higher on the real robot” and reached 92% by randomizing friction over 1.1 to 1.7 during training (nominal 0.3). The configured friction coefficient was the same in both engines. <b>The agent found an intervention that works while misidentifying the cause.</b> A simulator parameter acted here as a compensatory control for the model mismatch, not as an estimate of a physical property.</p></div></section>
+  <p>Nothing was changed for Spin; the two engines are the only difference. The agent concluded that cube friction was “roughly 3-4x higher on the real robot” and reached 92% by randomizing friction over 1.1 to 1.7 during training (nominal 0.3). The configured friction coefficient is identical in both engines. <b>The agent found an intervention that works while misidentifying the cause.</b> Here a simulator parameter served as a compensatory control for the mismatch between the engines rather than as an estimate of a physical property.</p></div></section>
 
 <!-- BIBTEX (optional; enable by removing this comment and restoring the BibTeX button in the links row)
 <section id="bibtex">
   <h2>BibTeX</h2>
 <pre class="bib">@inproceedings{zhu2026agentic,
   title     = {Agentic Diagnosis of Robotic Sim-to-Real Gap},
-  author    = {Zhu, Zhiyuan},
+  author    = {Zhu, Zhiyuan and Malik, Jitendra and Lin, Toru},
   booktitle = {Conference on Robot Learning (CoRL) 2026, Late-Breaking Results},
   year      = {2026},
   note      = {[placeholder: update once the abstract is accepted]}
