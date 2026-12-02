@@ -8,7 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/site.css?v=1795703959">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css?v=1795703960">
 <script src="data/figs.js?v=1792767668"></script>
 <script src="data/teaser.js?v=1793126659"></script>
 <script src="data/cube.js?v=1792873813"></script>
@@ -22,9 +25,9 @@
   <div class="authors"><span>Zhiyuan Zhu<sup>1</sup></span><span>Jitendra Malik<sup>2</sup></span><span>Toru Lin<sup>2</sup></span></div>
   <div class="affs"><span><sup>1</sup>ETH Zurich</span><span><sup>2</sup>UC Berkeley</span></div>
   <div class="links">
-    <a href="#paper" title="to be added"><svg viewBox="0 0 24 24"><path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6M9 13h6M9 17h6"/></svg>Paper</a>
-    <a href="#code" title="to be added"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13 5l-2 14"/></svg>Code</a>
+    <a href="https://github.com/HeliumFlash7/Sim2Real_Agent/tree/main"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13 5l-2 14"/></svg>Code</a>
   </div>
+  <p class="tldr"><b>TL;DR</b> A policy trained in simulation often fails on a real robot, and finding out why often takes a real human. We give an LLM agent a “sim” (MuJoCo) and a “real” world (Isaac Lab) whose differences are hidden, plus 20–30 “real” test episodes. Through autonomous probes and physical reasoning, it improves the policy on all 8 tasks, and names the hidden sim-to-real gap in 6 of the 7 that have one. On the 8th, where the gap lies in the physics engine itself, it succeeds while blaming the wrong cause.</p>
 </header>
 
 <section class="teaser">
@@ -32,20 +35,22 @@
     <div class="teaser-wrap">
       <video id="teaser" src="video/teaser.mp4?v=1793126659" poster="video/teaser.jpg?v=1793126659" autoplay muted loop playsinline preload="metadata"></video>
       <i class="divider"></i>
-      <div class="ov tl"><span>zero-shot policy</span></div>
-      <div class="ov tr"><span>after the agent</span></div>
+      <div class="ov tl"><span>zero-shot transfer</span></div>
+      <div class="ov tr"><span>after agent’s fix</span></div>
       <div class="ov bl"><b data-id="s0">0%</b><small data-id="spA"></small></div>
       <div class="ov br"><b data-id="s1">100%</b><small data-id="spB"></small></div>
     </div>
     <div class="segs-head"><span data-id="mode">All eight tasks, in turn</span><button type="button" data-id="all" hidden>Play all</button></div>
     <div class="segs" id="teaser-segs"></div>
-    <figcaption>Every task in Isaac Lab PhysX, the stand-in for the real robot: the zero-shot policy on the left and the agent’s final policy on the right. The percentages are success rates on 25 held-out initial states. Click a task to watch it on repeat.</figcaption>
+    <figcaption>We built 8 tasks where MuJoCo plays the simulator and Isaac Lab plays the real robot. The two engines differ in contact dynamics, and in 7 tasks we also changed a physical parameter of the Isaac Lab setup without telling the agent. With 20–30 Isaac Lab episodes per task, the agent compares paired rollouts, states a diagnosis after each deployment, and then updates the simulator or the policy. Left: zero-shot transfer. Right: the agent’s final policy. Percentages are success rates on 25 held-out starts.</figcaption>
   </figure>
 </section>
 
+<!-- INTRO (hidden for now; remove this comment wrapper to restore)
 <section class="lead-wrap"><p class="lead">A policy trained in simulation can perform far worse on a real robot. Domain randomization and system identification narrow this gap, but a researcher still has to decide which parameters to randomize or estimate. We ask whether an LLM agent can take over part of that work by reasoning about the physics the way a researcher would. The agent compares paired rollouts from the two worlds, writes down what it thinks is wrong, and only then changes the simulator or the policy.</p>
   <p class="lead">The true gap of a physical robot is unknown, so we study the question in 8 controlled sim-to-sim tasks. MuJoCo is the agent’s source simulator and Isaac Lab with PhysX stands in for the real environment. The two engines differ in contact dynamics, and in 7 tasks we also changed a parameter of the PhysX setup and hid the change from the agent. The agent gets 20 to 30 episodes per task and must state a diagnosis after every deployment before it edits anything. At the end we score two things separately, since one does not imply the other: whether the final policy beats the zero-shot one, and whether the final diagnosis identifies the hidden change.</p>
   <p class="notice" style="margin-top:26px"><b>All experiments are simulated.</b> Isaac Lab with PhysX plays the part of the real robot throughout. Wherever this page says “real world”, it means PhysX.</p></section>
+-->
 
 <section id="before-after"><h2>The eight tasks, before and after the agent</h2>
   <p class="sec-sub">Each pair shows the zero-shot policy on the left and the agent’s final policy on the right, both running in PhysX from one of the scored initial states. The percentages are success rates over the 25 held-out states, and the quote under each pair is the agent’s final diagnosis from that run.</p>
@@ -154,25 +159,22 @@
 <section id="spin-case"><div class="callout"><h2>Success without a correct diagnosis</h2>
   <p>Nothing was changed for Spin; the two engines are the only difference. The agent concluded that cube friction was “roughly 3-4x higher on the real robot” and reached 92% by randomizing friction over 1.1 to 1.7 during training (nominal 0.3). The configured friction coefficient is identical in both engines. <b>The agent found an intervention that works while misidentifying the cause.</b> Here a simulator parameter served as a compensatory control for the mismatch between the engines rather than as an estimate of a physical property.</p></div></section>
 
-<!-- BIBTEX (optional; enable by removing this comment and restoring the BibTeX button in the links row)
 <section id="bibtex">
   <h2>BibTeX</h2>
-<pre class="bib">@inproceedings{zhu2026agentic,
-  title     = {Agentic Diagnosis of Robotic Sim-to-Real Gap},
-  author    = {Zhu, Zhiyuan and Malik, Jitendra and Lin, Toru},
-  booktitle = {Conference on Robot Learning (CoRL) 2026, Late-Breaking Results},
-  year      = {2026},
-  note      = {[placeholder: update once the abstract is accepted]}
+<pre class="bib">@misc{zhu2026agentic,
+  title        = {Agentic Diagnosis of Robotic Sim-to-Real Gap},
+  author       = {Zhu, Zhiyuan and Malik, Jitendra and Lin, Toru},
+  year         = {2026},
+  howpublished = {\url{https://agentic-sim2real.github.io/}}
 }</pre>
 </section>
--->
 
 
 
 </div>
 <script src="js/charts.js?v=1792878950"></script>
 <script src="js/tasks.js?v=1795702705"></script>
-<script src="js/stage.js?v=1792876095"></script>
-<script src="js/site.js?v=1793125386"></script>
+<script src="js/stage.js?v=1792876096"></script>
+<script src="js/site.js?v=1793125387"></script>
 </body>
 </html>

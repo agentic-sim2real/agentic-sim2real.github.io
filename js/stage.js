@@ -98,7 +98,7 @@ function Stage(sec, task, head){
     }
     next();
   }
-  function maybeAdvance(){ if (playing && typingDone && clipDone) timer = setTimeout(() => { if (playing) show(cur + 1); }, P[cur].type === 'reason' ? 2200 : 1200); }
+  function maybeAdvance(){ if (playing && typingDone && clipDone) timer = setTimeout(() => { if (playing) show(cur + 1, {silent:true}); }, P[cur].type === 'reason' ? 2200 : 1200); }
   function show(i, opts){
     opts = opts || {}; cur = (i + P.length) % P.length; const p = P[cur]; stopAll(); loops = 0;
     legend.querySelectorAll('span').forEach(s => s.classList.toggle('on', s.dataset.type === p.type));

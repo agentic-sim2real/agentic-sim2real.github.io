@@ -45,6 +45,8 @@ small{font-size:.85em}
 .hero{text-align:center;padding:72px 0 40px;margin-bottom:48px}
 .hero h1{font-size:clamp(2rem,4.6vw,3.3rem);max-width:22ch;margin:14px auto 0}
 .hero .sub{font-size:1.2rem;color:var(--ink2);max-width:48ch;margin:16px auto 0;text-wrap:balance}
+.hero .tldr{max-width:68ch;margin:36px auto 0;color:var(--ink2);font-size:1rem;line-height:1.6;text-align:left;text-wrap:pretty}
+.hero .tldr b{font-weight:600;color:var(--ink);margin-right:.4em}
 .hero .authors{margin-top:30px;font-size:1.05rem}
 .hero .authors .aff{color:var(--muted);font-size:.95rem;margin-top:4px}
 .hero .links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:26px}
@@ -64,6 +66,7 @@ small{font-size:.85em}
 .teaser .ov span{font-family:var(--mono);font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2)}
 .teaser .ov b{font-size:1.3rem;font-weight:500;letter-spacing:-.01em;line-height:1}
 .teaser .ov small{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.teaser .ov.tl,.teaser .ov.tr{max-width:calc(50% - 24px)}
 .teaser .ov.tl{left:16px;top:16px} .teaser .ov.tr{right:16px;top:16px} .teaser .ov.bl{left:16px;bottom:16px} .teaser .ov.br{right:16px;bottom:16px}
 .segs-head{display:flex;justify-content:flex-end;align-items:center;gap:14px;max-width:1040px;margin:12px auto 0;font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .segs-head button{all:unset;cursor:pointer;border:1px solid var(--ink);border-radius:999px;padding:3px 11px;color:var(--ink);font:inherit;letter-spacing:inherit;text-transform:inherit}
@@ -81,7 +84,7 @@ small{font-size:.85em}
 .segs.lock button:not(.on){opacity:.5}
 .segs button:focus-visible .th{outline:2px solid var(--sim);outline-offset:2px}
 .teaser figcaption{max-width:none;margin:14px 0 0;text-align:left}
-@media (max-width:760px){.segs{grid-template-columns:repeat(4,minmax(0,1fr))}.segs-head{justify-content:flex-start}.teaser .ov{padding:5px 10px}.teaser .ov b{font-size:1.05rem}.teaser .ov.tl,.teaser .ov.tr{top:10px}.teaser .ov.bl,.teaser .ov.br{bottom:10px}.teaser .ov.tl,.teaser .ov.bl{left:10px}.teaser .ov.tr,.teaser .ov.br{right:10px}}
+@media (max-width:760px){.segs{grid-template-columns:repeat(4,minmax(0,1fr))}.segs-head{justify-content:flex-start}.teaser .ov{padding:5px 10px}.teaser .ov span{letter-spacing:.04em;line-height:1.3}.teaser .ov.tl,.teaser .ov.tr{border-radius:14px;max-width:calc(50% - 16px)}.teaser .ov b{font-size:1.05rem}.teaser .ov.tl,.teaser .ov.tr{top:10px}.teaser .ov.bl,.teaser .ov.br{bottom:10px}.teaser .ov.tl,.teaser .ov.bl{left:10px}.teaser .ov.tr,.teaser .ov.br{right:10px}}
 
 /* ---------- setup figure (the paper's Figure 1: the loop on the left, the eight tasks in PhysX on the right) ---------- */
 .fig1{margin:34px 0 0}

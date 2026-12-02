@@ -108,15 +108,16 @@ try {
 (function(){
   const tabs = document.getElementById('trial-tabs'), host = document.getElementById('trial-host'); if (!tabs || !host) return;
   const KEYS = ['striker', 'pick', 'insert', 'push', 'cube', 'valve', 'spin', 'handover']; let curKey = null, cur = null;
-  KEYS.forEach((k, i) => { const b = h('button', (i === 3 ? 'grp' : ''), '<span class="n">' + TASKS[k].label + '</span><b>' + TASKS[k].sub + '</b><i></i>'); b.dataset.task = k; b.type = 'button'; b.addEventListener('click', () => openTab(k)); tabs.appendChild(b); });
-  async function openTab(k, start){
+  KEYS.forEach((k, i) => { const b = h('button', (i === 3 ? 'grp' : ''), '<span class="n">' + TASKS[k].label + '</span><b>' + TASKS[k].sub + '</b><i></i>'); b.dataset.task = k; b.type = 'button'; b.addEventListener('click', () => openTab(k, null, true)); tabs.appendChild(b); });
+  async function openTab(k, start, byUser){
     if (curKey === k && cur) { if (start != null) cur.goto(start); return; }
     tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.task === k));
     if (cur) { cur.setPlaying(false); sio.unobserve(cur.sec); } host.innerHTML = '<p class="caption">Loading the trial…</p>';
     try { if (!S2R.data[k]) await loadScript('data/' + k + '.js'); } catch (e) { host.innerHTML = '<p class="caption">The replay data could not be loaded.</p>'; return; }
     LIVE[k] = S2R.data[k].live; DATA[k] = S2R.data[k].data; host.innerHTML = ''; const sec = h('section', 'demo'); host.appendChild(sec);
     cur = Stage(sec, k, HEAD); curKey = k; sio.observe(sec); window.activeStage = cur; if (start != null) cur.goto(start);
-    try { history.replaceState(null, '', '#' + k); } catch (e) {}
+    // only a click on a tab writes a shareable #task link; the default tab on page load leaves the URL alone
+    if (byUser) { try { history.replaceState(null, '', '#' + k); } catch (e) {} }
   }
   let k0 = host.dataset.default || 'cube', s0 = null;
   try { const m = /^#([a-z]+)(?:-p(\d+))?$/.exec(location.hash); if (m && TASKS[m[1]]) { k0 = m[1]; s0 = m[2] ? Math.max(0, +m[2] - 1) : null; } } catch (e) {}
